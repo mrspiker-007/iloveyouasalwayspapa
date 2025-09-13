@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Anniversary My Alagiiie 💖</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      background: #fff0f6;
+      overflow-x: hidden;
+    }
+
+    /* Section 1 - Welcome */
+    .welcome {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      text-align: center;
+    }
+
+    .raining-text {
+      font-size: 2.5rem;
+      color: #ff4081;
+      font-weight: bold;
+      animation: drop 2s ease forwards;
+    }
+
+    @keyframes drop {
+      0% { transform: translateY(-200px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    .love-note {
+      margin-top: 15px;
+      font-size: 1.2rem;
+      color: #444;
+    }
+
+    .big-heart {
+      margin-top: 30px;
+      font-size: 5rem;
+      cursor: pointer;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    /* Floating secret heart */
+    .secret-heart {
+      position: absolute;
+      font-size: 2rem;
+      animation: float 10s linear infinite;
+      cursor: pointer;
+    }
+
+    @keyframes float {
+      0% { top: 10%; left: 5%; }
+      25% { top: 30%; left: 80%; }
+      50% { top: 70%; left: 50%; }
+      75% { top: 40%; left: 20%; }
+      100% { top: 10%; left: 5%; }
+    }
+
+    /* Section 2 - Gallery */
+    .gallery {
+      min-height: 100vh;
+      background: #ffe6f2;
+      padding: 20px;
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+
+    /* Responsive card size */
+    .card {
+      perspective: 1000px;
+    }
+
+    .inner {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3/2; /* keeps card proportional */
+      transform-style: preserve-3d;
+      transition: transform 0.8s;
+      cursor: pointer;
+      margin: auto;
+    }
+
+    .inner.show-note {
+      transform: rotateY(180deg);
+    }
+
+    .front, .back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    }
+
+    .front img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain; /* fully visible photo */
+      border-radius: 12px;
+    }
+
+    .back {
+      background: #ffb6c1;
+      transform: rotateY(180deg);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 10px;
+      font-size: 0.9rem;
+      text-align: center;
+      color: #fff;
+      border-radius: 12px;
+      word-wrap: break-word;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Section 1 -->
+  <div class="welcome">
+    <div class="raining-text">Happy 3rd  OF LOVE Anniversary Die Alagiiie 💖</div>
+    <div class="love-note">Papa nee enaku kadacha innor Amma mari d thanagapulla every day with you feels like magic 💕</div>
+    <div class="big-heart" onclick="startCelebration()">❤️</div>
+    <div class="secret-heart" onclick="secretSurprise()">💘</div>
+  </div>
+
+  <!-- Section 2 -->
+  <div class="gallery" id="gallery"></div>
+
+  <!-- Music -->
+  <audio id="bg-music" loop>
+    <source src="Ethir_Neechal_Velicha_Poove_Video_Sivakarthikeyan,_Priya256k.mp3" type="audio/mp3">
+  </audio>
+
+  <script>
+    // 30 love notes
+    const notes = [
+      "Papa , you are my everything 💕",
+      "Alagiiie thangapulla di, my forever star ✨",
+      "Chello , you make my world brighter 💖",
+      "Banagari , nee ennoda cute angel 😘",
+      "Every smile of yours is my heartbeat 💓",
+      "I’ll never stop loving you 💍",
+      "You are my today & all of my tomorrows 💫",
+      "Love you more than words can say 💕",
+      "You complete me  💖",
+      "My best friend & soulmate ❤️",
+      "Forever yours papa 💘",
+      "Chello, you are my lucky charm 🍀",
+      "Alagiiie , my queen 👑",
+      "Banagari, un manasu romba soft d thangoo 💞",
+      "Thangapulla , nee en  life oda velicho 🌞",
+      "You make life colorful 🌈",
+      "My happiness = You 💕",
+      "Papa, you are my home 🏡",
+      "Chello , sweetest soul 🌸",
+      "Banagari, my heartbeat 💓",
+      "Alagiiie, i love you 🧚‍♀️",
+      "Love grows stronger each day 💖",
+      "You are my forever story 📖",
+      "Papa , my miracle ✨",
+      "Chello, you’re my melody 🎶",
+      "Banagari , my treasure 💎",
+      "Alagiiie, my everything 💍",
+      "My whole life is you ❤️",
+      "Forever together, naa yepo me un kuda erupe d thangoo promise🤝",
+      "Love you endlessly 💞"
+    ];
+
+    const gallery = document.getElementById("gallery");
+
+    // Create 30 cards
+    notes.forEach((note, i) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <div class="inner" onclick="toggleCard(this)">
+          <div class="front">
+            <img src="photos/photo${i+1}.jpg" alt="Memory ${i+1}">
+          </div>
+          <div class="back">${note}</div>
+        </div>
+      `;
+      gallery.appendChild(card);
+    });
+
+    // Toggle card: click flips to show note
+    function toggleCard(el) {
+      el.classList.toggle("show-note");
+    }
+
+    // Start music + scroll
+    function startCelebration() {
+      document.getElementById("bg-music").play();
+      document.getElementById("gallery").scrollIntoView({ behavior: "smooth" });
+    }
+
+    // Secret floating heart
+    function secretSurprise() {
+      alert("💘I love you d future pondatiee💖");
+    }
+  </script>
+</body>
+</html>
